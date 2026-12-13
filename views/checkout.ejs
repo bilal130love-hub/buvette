@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>clothstore</title>
+  <link rel="stylesheet" href="/css/clothestore.css">
+  <script src="https://kit.fontawesome.com/5e85b2827b.js" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="/js/index.js"></script>
+
+</head>
+<body data-route="dashboard">
+<div class="loader">
+    <div class="navmainbg">
+    <nav>
+        <%- include('partials/navbars') %>
+    </nav>
+<div class="order">
+    <h1>checkout</h1>
+  <% orders.forEach(order => { %>
+    <div class="item">
+       <div class="itempic">
+         <img src="<%= order.imageurl %>" alt="<%= order.name %>" />
+       </div>
+       <div class="itemname"><%= order.name %></div>
+       <div class="itemprice">MAD <%= order.price %></div>
+       <input type="number" class="numbers" data-order-id="<%= order._id %>" value="1" min="1" max="100">
+       <form action="/delete-order/<%= order._id %>" method="POST">
+      <button type="submit"><i id="remove" class="fa-solid fa-trash"></i></button>
+    </form>
+       
+    </div>
+  <% }) %>
+<div class="buttons">
+<button type="button" id="pay-now-btn" class="paybtn">
+  <div class="paypal">
+    <i class="fa-brands fa-cc-paypal"></i>
+  </div>
+</button>
+<button type="button" class="paybtn stripe-pay-btn">
+        <div class="stipe">
+          <i class="fa-brands fa-cc-visa"></i>
+        </div>
+      </button>
+      <button type="button" class="paybtn stripe-pay-btn">
+        <div class="stipe">
+          <i class="fa-brands fa-cc-mastercard"></i>
+        </div>
+      </button>
+      </div>
+</div>
+<script>
+  // 1. Use querySelectorAll with the correct class name (.numbers)
+  const quantityInputs = document.querySelectorAll('.numbers');
+
+  quantityInputs.forEach((input) => {
+    input.addEventListener('input', async (event) => {
+      // Extract data-order-id from dataset
+      const orderId = event.target.dataset.orderId;
+      
+      // Extract and format quantity
+      const newQuantity = Number(event.target.value);
+
+      if (newQuantity < 1) return;
+
+      try {
+        // Send edit request to Express backend
+        const response = await fetch(`/orders/edit/${orderId}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ quantity: newQuantity })
+        });
+
+        const data = await response.json();
+        console.log('Database updated successfully:', data);
+      } catch (err) {
+        console.error('Failed to update quantity:', err);
+      }
+    });
+  });
+</script>
+<script>
+  document.getElementById('pay-now-btn').addEventListener('click', async () => {
+    try {
+      // 1. Send POST request to your Express endpoint
+      const response = await fetch('/api/paypal/create-order', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(data.error || 'Failed to initialize payment.');
+        return;
+      }
+
+      // 2. Use the approveUrl returned directly by your backend
+      if (data.approveUrl) {
+        // 3. Redirect the browser to PayPal's checkout page
+        window.location.href = data.approveUrl;
+      } else {
+        alert('PayPal checkout link not found.');
+      }
+
+    } catch (err) {
+      console.error('Payment initialization error:', err);
+      alert('An error occurred while connecting to PayPal.');
+    }
+  });
+</script>
+<script>
+  const stripeButtons = document.querySelectorAll('.stripe-pay-btn');
+
+  stripeButtons.forEach((button) => {
+    button.addEventListener('click', async () => {
+      try {
+        const response = await fetch('/api/stripe/create-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          alert(data.error || 'Failed to initialize Stripe payment.');
+          return;
+        }
+
+        if (data.url) {
+          window.location.href = data.url;
+        } else {
+          alert('Stripe checkout link not found.');
+        }
+      } catch (err) {
+        console.error('Stripe initialization error:', err);
+        alert('An error occurred while connecting to Stripe.');
+      }
+    });
+  });
+</script>
+</body>

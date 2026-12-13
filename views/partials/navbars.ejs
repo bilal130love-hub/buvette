@@ -1,0 +1,53 @@
+<div class="logo">
+    <div><img src="/logo.png"></div>
+  </div>
+  
+<div class="searchcontainer">
+        <div class="search">
+            <input type="text" placeholder="search">
+            <button><i class="fa-solid fa-magnifying-glass"></i></button>
+         </div>
+        <div class="searchdown"></div>
+        </div>
+  <div class="user_files">
+    <div class="checkout">
+      <!-- Renders count dynamically from server middleware -->
+      <% if (ordersCount > 0) { %>
+        <div class="ordersnum">
+          <a href="/checkout"><p><%= ordersCount %></p></a>
+        </div>
+      <% } %>
+
+      <!-- Fixed missing closing bracket '>' on tag below -->
+      <a href="/checkout"><i class="fa-solid fa-cart-shopping"></i></a>
+    </div>
+
+    <div class="profile">
+      <i class="fa-regular fa-address-book"></i>
+      <div class="useractions">
+        <div class="settings">
+          <p>settings</p>
+        </div>
+        <div class="logout">
+          <p><a href='/logout'>Log out</a></p>
+        </div>
+        <div class="profileinfo">
+          <a href="/profileinfo"><p>profile info</p></a>
+        </div>
+      </div>
+    </div>
+  </div>
+<div class="tabscontainer">
+    <div class="tabslogo">
+      <i class="fa-solid fa-list"></i>
+    </div>
+  <div class="tabs">
+    <div class="tabsdetails" style="display: none;">
+      <ol class="tabsss">
+      <li><a href="/homepage">Homepage</a></li>
+    <li><a href="/dashboard">Dashboard</a></li>
+    <li><a href="/checkout">Checkout</a></li>
+      </ol>
+    </div>
+    </div>
+  </div>

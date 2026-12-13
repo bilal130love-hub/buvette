@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>clothstore</title>
+  <link rel="stylesheet" href="/css/clothestore.css">
+  <link rel="stylesheet" href="/css/otherprod.css">
+  <script src="https://kit.fontawesome.com/5e85b2827b.js" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="/js/index.js"></script>
+
+</head>
+<body data-route="productpage">
+<div class="loader">
+<div class="navmainbg">
+    <nav>
+        <%- include('partials/navbars') %>
+    </nav>
+<main>
+    <div class="wrapper">
+    <div class="itemcontainer">
+  <div class="img"><img src="<%= product.imageurl %>" alt="" class="src"></div>
+  <div class="title"><h1><%= product.name %></h1></div>
+</div> 
+<div class="details">
+  <div class="productdetails">
+    <p class="discr"><%= product.description %></p>
+    <p>MAD <%= product.price %></p>
+  </div>
+  <div class="paybtn">
+  <!-- Add data-id="<%= product._id %>" to your button or anchor tag -->
+  <button class="paynow" data-id="<%= product._id %>">Add to Cart</button>
+</div>
+</div>
+</div>
+<div class="addedtocart">
+    <div class="product">
+        <img src="<%= product.imageurl %>" alt="" class="src">
+        <div class="name"><p><%= product.name %></p></div>
+    </div>
+    <p>product added succecfully!</p>
+</div>
+<script>
+const btnn = document.querySelector('.paybtn button') || document.querySelector('.paybtn a');
+const checkoutContainer = document.querySelector('.checkout');
+
+if (btnn && checkoutContainer) {
+  btnn.addEventListener('click', async (e) => {
+    e.preventDefault();
+
+    // 1. Get the product ID directly from the button's data-id attribute
+    const productId = btnn.dataset.id;
+
+    if (!productId) {
+      console.error('Product ID is missing on the button');
+      return;
+    }
+
+    // 2. Tell server to create the order
+    const response = await fetch(`/addproduct/${productId}`, { cache: 'no-store' });
+
+    if (response.ok) {
+      // 3. Read existing count from DOM
+      const currentCountEl = checkoutContainer.querySelector('.ordersnum p');
+      const currentCount = currentCountEl ? parseInt(currentCountEl.textContent, 10) : 0;
+      const newCount = currentCount + 1;
+
+      // 4. Update DOM cleanly
+      checkoutContainer.innerHTML = `
+        <div class="ordersnum">
+          <a href="/checkout"><p>${newCount}</p></a>
+        </div>
+        <a href="/checkout"><i class="fa-solid fa-cart-shopping"></i></a>
+      `;
+    }
+  });
+}
+</script>
+<script>
+    const btn = document.querySelector('.paynow');
+    const addedproduct = document.querySelector('.addedtocart');
+        btn.addEventListener('click', () => {
+  // 1. Show instantly on click
+  addedproduct.style.opacity = '1';
+  addedproduct.style.scale = '1';
+
+  // 2. Hide after 3 seconds
+  setTimeout(() => {
+    addedproduct.style.opacity = '0';
+  addedproduct.style.scale = '0';
+  }, 3000);
+});
+</script>
+</main>
+<div class="wrapperr">
+  <div class="itemcontainerr">
+    <% otherprod.forEach(item => { %>
+      <div class="cardd" data-id="<%= item._id %>">
+        <div class="imag">
+          <img src="<%= item.imageurl %>" alt="<%= item.name %>" class="src">
+        </div>
+        <div class="dishtitle">
+          <h1><%= item.name %></h1>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+<script>
+  const otherProdGrid = document.querySelector('.wrapperr .itemcontainerr');
+
+  if (otherProdGrid) {
+    otherProdGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.cardd');
+      if (!card) return;
+      window.location.href = `/productpage/${card.dataset.id}`;
+    });
+  }
+</script>
+ </div>
+ </div>
+</body>

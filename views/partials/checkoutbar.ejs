@@ -1,0 +1,8 @@
+<div class="user_files">
+    <div class="checkout">
+      <!-- Renders count dynamically from server middleware -->
+      <% if (ordersCount > 0) { %>
+        <div class="ordersnum">
+          <a href="/checkout"><p><%= ordersCount %></p></a>
+        </div>
+      <% } %>

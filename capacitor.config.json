@@ -1,0 +1,5 @@
+{
+  "appId": "http://localhost:3000/homepage",
+  "appName": "buvette",
+  "webDir": "http://localhost:3000/homepage"
+}

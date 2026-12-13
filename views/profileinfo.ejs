@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>clothstore</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <script src="https://kit.fontawesome.com/5e85b2827b.js" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="/js/index.js"></script>
+
+</head>
+<body>
+    <div class="navmainbg">
+    <nav>
+        <%- include('partials/navbars') %>
+    </nav>
+    <main>
+        <div class="dashboard">
+            <div class="border">
+                <div class="editprofileinfo">
+                    <h2>edit profile info</h2>
+                    <form action="/profileinfo" method="POST">
+                        <input type="text" id="email" name="email" value="<%= user.email %>" placeholder="Email">
+                        <input type="password" id="password" name="password" placeholder="Password">
+                        <button type="submit">Update Profile</button>
+                    </form>
+                </div>
+        </div>
+    </main>
+    </div>
+</body>

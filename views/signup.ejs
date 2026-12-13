@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>clothstore</title>
+  <link rel="stylesheet" href="/css/clothestore.css">
+  <script src="https://kit.fontawesome.com/5e85b2827b.js" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="/js/index.js"></script>
+
+</head>
+<body>
+    <div class="navmainbg">
+    <nav>
+        <%- include('partials/navbars') %>
+    </nav>
+    <main>
+        <div class="mainslider">
+            <div class="slidertitle"><p>best offer</p></div>
+            <div class="slider">
+                <div class="slider1">
+                    <img src="/images/slider2.jpg">
+                </div>
+
+                <div class="slider2">
+                    <img src="/images/slider.jpg">
+                </div>
+            </div>
+        </div>
+            <div class="signup">
+                <div class="slidertitle"><p>sign up</p></div>
+                <form action="/signup" method="POST">
+                    <div>
+                    <label for="username"></label>
+                    <input type="email" id="email" name="email" placeholder="email" required>
+                    </div>
+                    <div>
+                    <label for="password"></label>
+                    <input type="password" id="password" name="password" placeholder="password" required>
+                    </div>
+                    <div class="loginbtn">
+                    <button type="submit">signup</button>
+                    </div>
+                </form>
+
+          </div>
+          
+    </div>
+    </main>
+        <div class="aboutus">
+            <div class="aboutuselemetns">
+                <div class="title"><h2>about us</h2></div>
+                <div class="description">
+                    <p>Welcome to Cloths Store, where style meets quality. Our mission is to bring you thoughtfully designed clothing that blends comfort, trend, and timeless appeal. From casual everyday wear to statement pieces, each item in our collection is curated to help you express your unique personality.
+We believe that fashion is more than just clothing—it's a way to feel confident, empowered, and authentic. That’s why we focus on high-quality fabrics, modern designs, and attention to detail, ensuring every piece you wear not only looks great but feels great too.
+At Cloths Store, we are passionate about making fashion accessible, enjoyable, and sustainable. Explore our collection and discover pieces that inspire you to look and feel your best every day.</p>
+                </div>
+            </div>
+            <div class="abtimg">
+            <img src="aboutus.webp">
+            </div>
+        </div>
+</div>
+</body>
